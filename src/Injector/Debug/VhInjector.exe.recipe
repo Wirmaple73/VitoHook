@@ -2,7 +2,7 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-      <FullPath>F:\repos\VitoHook\Debug\VhInjector.exe</FullPath>
+      <FullPath>F:\repos\VitoHook\src\Debug\VhInjector.exe</FullPath>
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles />
