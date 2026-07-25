@@ -1,11 +1,23 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36511.14 d17.14
+VisualStudioVersion = 17.14.36511.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Injector", "Injector\Injector.vcxproj", "{5AD458E3-F7C6-4512-B377-AE5920F63314}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "PluginLoader", "PluginLoader\PluginLoader.vcxproj", "{A0F8E4F6-00B9-48DF-A515-17174A16B2A2}"
+	ProjectSection(ProjectDependencies) = postProject
+		{95B5F24D-658D-4A20-80F0-72046F11AE22} = {95B5F24D-658D-4A20-80F0-72046F11AE22}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VitoSDK", "VitoSDK\VitoSDK.vcxproj", "{95B5F24D-658D-4A20-80F0-72046F11AE22}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SamplePlugins", "SamplePlugins", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RainbowRide", "SamplePlugins\RainbowRide\RainbowRide.vcxproj", "{0736CE73-2C62-4FAC-BD57-B1121C413927}"
+	ProjectSection(ProjectDependencies) = postProject
+		{95B5F24D-658D-4A20-80F0-72046F11AE22} = {95B5F24D-658D-4A20-80F0-72046F11AE22}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -31,9 +43,28 @@ Global
 		{A0F8E4F6-00B9-48DF-A515-17174A16B2A2}.Release|x64.Build.0 = Release|x64
 		{A0F8E4F6-00B9-48DF-A515-17174A16B2A2}.Release|x86.ActiveCfg = Release|Win32
 		{A0F8E4F6-00B9-48DF-A515-17174A16B2A2}.Release|x86.Build.0 = Release|Win32
+		{95B5F24D-658D-4A20-80F0-72046F11AE22}.Debug|x64.ActiveCfg = Debug|x64
+		{95B5F24D-658D-4A20-80F0-72046F11AE22}.Debug|x64.Build.0 = Debug|x64
+		{95B5F24D-658D-4A20-80F0-72046F11AE22}.Debug|x86.ActiveCfg = Debug|Win32
+		{95B5F24D-658D-4A20-80F0-72046F11AE22}.Debug|x86.Build.0 = Debug|Win32
+		{95B5F24D-658D-4A20-80F0-72046F11AE22}.Release|x64.ActiveCfg = Release|x64
+		{95B5F24D-658D-4A20-80F0-72046F11AE22}.Release|x64.Build.0 = Release|x64
+		{95B5F24D-658D-4A20-80F0-72046F11AE22}.Release|x86.ActiveCfg = Release|Win32
+		{95B5F24D-658D-4A20-80F0-72046F11AE22}.Release|x86.Build.0 = Release|Win32
+		{0736CE73-2C62-4FAC-BD57-B1121C413927}.Debug|x64.ActiveCfg = Debug|x64
+		{0736CE73-2C62-4FAC-BD57-B1121C413927}.Debug|x64.Build.0 = Debug|x64
+		{0736CE73-2C62-4FAC-BD57-B1121C413927}.Debug|x86.ActiveCfg = Debug|Win32
+		{0736CE73-2C62-4FAC-BD57-B1121C413927}.Debug|x86.Build.0 = Debug|Win32
+		{0736CE73-2C62-4FAC-BD57-B1121C413927}.Release|x64.ActiveCfg = Release|x64
+		{0736CE73-2C62-4FAC-BD57-B1121C413927}.Release|x64.Build.0 = Release|x64
+		{0736CE73-2C62-4FAC-BD57-B1121C413927}.Release|x86.ActiveCfg = Release|Win32
+		{0736CE73-2C62-4FAC-BD57-B1121C413927}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{0736CE73-2C62-4FAC-BD57-B1121C413927} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {107FE0AF-9D1B-4B67-B181-F83C3FCBECE5}

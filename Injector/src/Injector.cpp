@@ -1,6 +1,9 @@
 #include <iostream>
-#include <Windows.h>
-#include "Win32Helper.h"
+#include "GlobalIncludes/Utils/Win32.h"
+#include "GlobalIncludes/Exceptions.h"
+
+using namespace VitoHook::Exceptions;
+using VitoHook::Utils::Win32;
 
 static inline int PauseAndGetExitCode(const bool success = true) noexcept
 {
@@ -15,21 +18,21 @@ int main()
     static constexpr const wchar_t* WINDOW_TITLE = L"Mafia II";
     static constexpr const wchar_t* DLL_NAME = L"VhPluginLoader.dll";
 
-    Win32Helper::SetConsoleWindowTitle(L"VitoHook Injector");
+    Win32::SetConsoleWindowTitle(L"VitoHook Injector");
 
     std::cout << "Waiting for the game to be launched...\n";
 
-    while (!Win32Helper::DoesWindowExist(WINDOW_TITLE))
+    while (!Win32::DoesWindowExist(WINDOW_TITLE))
         Sleep(5000);
 
     std::cout << "The game has been detected. Injecting the trainer...\n";
 
     try
     {
-        const HWND windowHandle = Win32Helper::GetWindowHandle(WINDOW_TITLE);
-        const HANDLE processHandle = Win32Helper::OpenProcess(Win32Helper::GetWindowProcessId(windowHandle));
+        const HWND windowHandle = Win32::GetWindowHandle(WINDOW_TITLE);
+        const HANDLE processHandle = Win32::OpenProcess(Win32::GetWindowProcessId(windowHandle));
 
-        Win32Helper::InjectDll(processHandle, Win32Helper::GetCurrentExecutablePath().parent_path() / DLL_NAME);
+        Win32::InjectDll(processHandle, Win32::GetCurrentExecutablePath().parent_path() / DLL_NAME);
     }
     catch (const InvalidHandleException& ex)
     {
